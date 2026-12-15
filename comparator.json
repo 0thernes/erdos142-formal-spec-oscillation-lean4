@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "PalomarChallenge.target_naive_spec_trivially_inhabited",
+    "PalomarChallenge.target_expLogExpr_strictly_below_exhaustive",
+    "PalomarChallenge.target_exponent_chasm_unbounded_ratio",
+    "PalomarChallenge.target_fixed_radix_no_smooth_scaling",
+    "PalomarChallenge.target_behrend_integer_dim_rounding_vanishes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

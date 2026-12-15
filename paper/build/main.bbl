@@ -1,0 +1,28 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{Behrend1946}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in
+  arithmetical progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946),
+  331--332.
+
+\bibitem{ErdosForum142}
+Thomas~F. Bloom, James Leng, et~al., \emph{Erd{\H{o}}s {P}roblem \#142 registry
+  and discussion thread}, 2026.
+
+\bibitem{Erdos1980}
+Paul Erd{\H{o}}s, \emph{A survey of problems in combinatorial number theory},
+  Combinatorial Mathematics, Optimal Designs and Their Applications, Ann.
+  Discrete Math., vol.~6, 1980, pp.~89--115.
+
+\bibitem{Erdos1981}
+\bysame, \emph{On the combinatorial problems which {I} would most like to see
+  solved}, Combinatorica \textbf{1} (1981), no.~1, 25--42.
+
+\end{thebibliography}

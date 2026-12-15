@@ -1,0 +1,24 @@
+schema_version: 1
+id: erdos142-formal-spec-oscillation-dichotomy
+title: "Game-Proof Formal Specification, Super-Constant Exponent Chasm, and Log-Periodic Oscillation Dichotomy for Erdős Problem #142"
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+license: "Apache-2.0"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib: false
+challenge_module: "PalomarChallenge"
+solution_module: "PalomarSolution"
+targets:
+  - "PalomarChallenge.target_naive_spec_trivially_inhabited"
+  - "PalomarChallenge.target_expLogExpr_strictly_below_exhaustive"
+  - "PalomarChallenge.target_exponent_chasm_unbounded_ratio"
+  - "PalomarChallenge.target_fixed_radix_no_smooth_scaling"
+  - "PalomarChallenge.target_behrend_integer_dim_rounding_vanishes"
+permitted_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+status: "verified"
