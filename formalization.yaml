@@ -1,24 +1,145 @@
-schema_version: 1
-id: erdos142-formal-spec-oscillation-dichotomy
-title: "Game-Proof Formal Specification, Super-Constant Exponent Chasm, and Log-Periodic Oscillation Dichotomy for Erdős Problem #142"
-authors:
-  - name: "Alexander Stephen Donahue"
-    orcid: "0009-0006-8168-9648"
-    affiliation: "Independent Researcher, Spokane, WA, USA"
-    email: "0_0@0thernes.art"
-license: "Apache-2.0"
-toolchain: "leanprover/lean4:v4.35.0"
-mathlib: false
-challenge_module: "PalomarChallenge"
-solution_module: "PalomarSolution"
-targets:
-  - "PalomarChallenge.target_naive_spec_trivially_inhabited"
-  - "PalomarChallenge.target_expLogExpr_strictly_below_exhaustive"
-  - "PalomarChallenge.target_exponent_chasm_unbounded_ratio"
-  - "PalomarChallenge.target_fixed_radix_no_smooth_scaling"
-  - "PalomarChallenge.target_behrend_integer_dim_rounding_vanishes"
-permitted_axioms:
-  - "propext"
-  - "Classical.choice"
-  - "Quot.sound"
-status: "verified"
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+
+version: "v0.4"
+
+project:
+  name: "Game-Proof Hardy-Field Specification, Super-Constant Exponent Chasm, Fixed-Radix Log-Periodic Obstruction, and Exact Behrend Integer-Dimension Rounding for Erdos Problem #142"
+  description: >-
+    Zero-Mathlib Lean 4.35.0 formalization of five structural metatheorems and exact
+    oscillation laws surrounding the formal specification of Erdos Problem #142:
+    (1) Goodharting triviality of naive unrestricted existential asymptotic specifications;
+    (2) anti-Goodharting polylog-vs-exponential separation proving every elementary
+    Hardy-field / exp-log AST (ExpLogExpr) has evaluation cost strictly below 2^N;
+    (3) the super-constant exponent chasm showing vanishing relative exponent error still
+    allows unbounded multiplicative divergence (refuting both ~ and Theta equivalence);
+    (4) a universal fixed-radix log-periodic plateau obstruction for every base B >= 3 and
+    2 <= m < B ruling out smooth power-law asymptotics; and (5) an exact square-root-free
+    Behrend integer-dimension rounding sandwich showing integer rounding of d = isqrt(L/alpha)
+    incurs excess strictly less than alpha/d = O(sqrt(alpha/L)) -> 0. Does not claim a
+    solution to Erdos Problem #142 itself.
+  authors:
+    - "Alexander Stephen Donahue"
+  responsible_maintainers:
+    - "Alexander Stephen Donahue"
+  license: "Apache-2.0"
+  orcid: "0009-0006-8168-9648"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.LO"
+  msc2020:
+    - "11B25"
+    - "03B35"
+    - "68V15"
+    - "26A12"
+
+sources:
+  - title: "Game-Proof Hardy-Field Specification and Exact Oscillation Dichotomy for Erdos Problem #142"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://doi.org/10.5281/zenodo.25246135"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original formalization and preprint presenting the five theorems on specification
+      anti-Goodharting, the super-constant exponent chasm, general fixed-radix log-periodic
+      oscillation, and exact integer-dimension Behrend rounding.
+  - title: "On sets of integers which contain no three terms in arithmetical progression"
+    authors:
+      - "Felix A. Behrend"
+    type: "article"
+    location: "Proc. Natl. Acad. Sci. USA 32 (1946), 331-332 (background for the integer-dimension optimization objective L/d + alpha*d)"
+    relationship: "background"
+    author_endorsement: "n/a"
+  - title: "Erdos Problem #142 (asymptotic formula for r_k(N))"
+    contributors:
+      - name: "Paul Erdos"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/142"
+    type: "web post"
+    relationship: "background"
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    Complete zero-Mathlib Lean 4.35.0 formalization of five headline theorems stated in a
+    self-contained zero-import PalomarChallenge.lean (125 lines) and proved in
+    PalomarSolution.lean with zero sorry, zero admit, zero native_decide, and zero custom
+    axioms (auditing strictly within [propext, Classical.choice, Quot.sound]). Companion
+    modules in Erdos142Spec/ also verify admissibility of all six classical Erdos #142
+    candidate shapes and non-vacuity checks (23 audited theorems in VerifyAxioms.lean).
+    Does not resolve Erdos Problem #142.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "PalomarChallenge.target_naive_spec_trivially_inhabited"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarChallenge.target_expLogExpr_strictly_below_exhaustive"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarChallenge.target_exponent_chasm_unbounded_ratio"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarChallenge.target_fixed_radix_no_smooth_scaling"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarChallenge.target_behrend_integer_dim_rounding_vanishes"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All asymptotic definitions, cost bounds, radix counts, and Behrend rounding inequalities
+    are expressed in exact integer / natural-number arithmetic without Mathlib Real or
+    Filter.Tendsto; this strengthens computational auditability while remaining strictly
+    faithful to standard asymptotic definitions on positive integer sequences.
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: >-
+        Alexander Stephen Donahue directed theorem formulation, zero-Mathlib specification
+        design, statement fidelity auditing, and multi-kernel verification criteria.
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Zero-Mathlib Lean 4.35.0 (autoImplicit = false), leanchecker, leanchecker-paranoid,
+        con-leche, con-ron, nanoda_bin, Python oracle, and negative tamper suite.
+      prompting_notes: >-
+        Assisted with Lean 4.35.0 proof engineering and independent oracle verification under
+        human direction.
+  notes: >-
+    Human-directed, AI-assisted zero-Mathlib formalization verified across six independent
+    Lean kernels and an independent Python oracle and tamper suite.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Alexander Stephen Donahue"
+  notes: >-
+    Not externally peer-reviewed. All 5 compared Solution theorems and 23 total declarations
+    in VerifyAxioms.lean audit strictly within [propext, Classical.choice, Quot.sound], pass
+    all six independent Lean kernels, and pass Palomar's reusable submission preflight.
+
+acknowledgements: >-
+  Archived on Zenodo (DOI 10.5281/zenodo.25246135) and Software Heritage
+  (swh:1:snp:95bfda891a75b1427847d00444613ce00b573dd6).

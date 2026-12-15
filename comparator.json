@@ -8,10 +8,10 @@
     "PalomarChallenge.target_fixed_radix_no_smooth_scaling",
     "PalomarChallenge.target_behrend_integer_dim_rounding_vanishes"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ],
-  "enable_nanoda": true
+  ]
 }
