@@ -127,14 +127,14 @@ theorem target_exponent_chasm_unbounded_ratio (C : Nat) (hC : 1 ≤ C) :
   Erdos142Spec.exponent_chasm_unbounded_ratio C hC
 
 theorem target_fixed_radix_no_smooth_scaling (B m : Nat) (hB : 3 ≤ B) (hm : 2 ≤ m) (hmB : m < B) :
-    (∀ t : Nat, radixCount B m (by omega) (((m - 1) * (B ^ t - 1)) / (B - 1) + 1) =
-                radixCount B m (by omega) (B ^ t)) ∧
+    (∀ t : Nat, radixCount B m (Nat.le_of_succ_le hB) (((m - 1) * (B ^ t - 1)) / (B - 1) + 1) =
+                radixCount B m (Nat.le_of_succ_le hB) (B ^ t)) ∧
     (∀ (g : Nat → Nat) (c_num c_den : Nat),
       0 < c_den → c_den < c_num →
       (∃ N0 : Nat, ∀ t : Nat, N0 ≤ B ^ t →
         c_num * g (((m - 1) * (B ^ t - 1)) / (B - 1) + 1) ≤ c_den * g (B ^ t)) →
-      ¬IsAsymptoticNat (radixCount B m (by omega)) g) := by
-  rw [radixCount_eq B m (by omega)]
+      ¬IsAsymptoticNat (radixCount B m (Nat.le_of_succ_le hB)) g) := by
+  rw [radixCount_eq B m (Nat.le_of_succ_le hB)]
   exact Erdos142Spec.fixed_radix_no_smooth_scaling B m hB hm hmB
 
 theorem target_behrend_integer_dim_rounding_vanishes (L α : Nat) (hα : 1 ≤ α) (hL : α ≤ L) :

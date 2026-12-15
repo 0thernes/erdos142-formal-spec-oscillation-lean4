@@ -107,13 +107,13 @@ theorem target_exponent_chasm_unbounded_ratio (C : Nat) (hC : 1 ≤ C) :
 
 /-- Target 4: General fixed-radix log-periodic plateau obstruction for all `B ≥ 3, 2 ≤ m < B`. -/
 theorem target_fixed_radix_no_smooth_scaling (B m : Nat) (hB : 3 ≤ B) (hm : 2 ≤ m) (hmB : m < B) :
-    (∀ t : Nat, radixCount B m (by omega) (((m - 1) * (B ^ t - 1)) / (B - 1) + 1) =
-                radixCount B m (by omega) (B ^ t)) ∧
+    (∀ t : Nat, radixCount B m (Nat.le_of_succ_le hB) (((m - 1) * (B ^ t - 1)) / (B - 1) + 1) =
+                radixCount B m (Nat.le_of_succ_le hB) (B ^ t)) ∧
     (∀ (g : Nat → Nat) (c_num c_den : Nat),
       0 < c_den → c_den < c_num →
       (∃ N0 : Nat, ∀ t : Nat, N0 ≤ B ^ t →
         c_num * g (((m - 1) * (B ^ t - 1)) / (B - 1) + 1) ≤ c_den * g (B ^ t)) →
-      ¬IsAsymptoticNat (radixCount B m (by omega)) g) := by
+      ¬IsAsymptoticNat (radixCount B m (Nat.le_of_succ_le hB)) g) := by
   sorry
 
 /-- Target 5: Exact square-root-free Behrend integer-dimension rounding sandwich (`O(α/d)` excess). -/
