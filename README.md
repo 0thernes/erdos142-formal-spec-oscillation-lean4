@@ -5,34 +5,52 @@
 - **Contact:** `0_0@0thernes.art` · `https://0thernes.art` · `https://github.com/0thernes`
 - **License:** Apache-2.0 (`Copyright (c) 2026 Alexander Stephen Donahue`)
 - **Toolchain:** Lean `4.35.0` (zero Mathlib, zero external dependencies, Palomar-ready `module` layout)
-- **Epistemic Status:** Unrefereed preprint & machine-checked formalization; no external DOI minted. **Erdős Problem #142 remains open.**
+- **Archival Provenance:**
+  - Zenodo software + unrefereed preprint archive: Concept DOI [`10.5281/zenodo.25246134`](https://doi.org/10.5281/zenodo.25246134) (v1.0.1 Version DOI [`10.5281/zenodo.25246135`](https://doi.org/10.5281/zenodo.25246135), archiving the GitHub release bundle containing Lean source code, scripts, and unrefereed PDF/LaTeX preprint).
+  - Software Heritage snapshot: `swh:1:snp:95bfda891a75b1427847d00444613ce00b573dd6`
+  - OpenAIRE Research Graph: `od______2659::34f420080ed9965510f61a24c0abe5e7`
+- **Epistemic Status:** Unrefereed preprint and machine-checked Lean 4 formalization (no peer-reviewed journal DOI). **Erdős Problem #142 remains open.**
 
-## Headline Results (All 6-Kernel Verified)
+## Headline Results
 
-1. **Goodhart Trivialization Theorem (`Erdos142Spec.naive_spec_trivially_inhabited`):** Proves unconditionally that any unrestricted existential specification `∃ f, IsAsymptoticNat r f` is trivially inhabited by `f := r` (the exact loophole exploited in `open-math-agents#14031`).
-2. **Game-Proof Hardy-Field Language (`expLogExpr_strictly_below_exhaustive`, `gameProofWitness_anti_goodhart`, `classical_erdos142_shapes_admissible`):** Defines the `ExpLogExpr` grammar with explicit bit-operation cost bounds provably strictly below the $2^N$ exhaustive subset-enumeration barrier, while admitting all six classical Erdős #142 asymptotic shapes with exact AST sizes `(5, 5, 10, 10, 10, 9)`.
-3. **Super-Constant Exponent Chasm (`exponent_chasm_unbounded_ratio`):** Proves that matching the leading exponent AND leading constant in $\log_2(N/f(N))$ up to vanishing relative error $O(1/\sqrt{k})$ still permits an unbounded multiplicative ratio $2^{\lfloor\sqrt{k}\rfloor} \to \infty$, refuting both `~` and `Θ` equivalence.
-4. **General Fixed-Radix Log-Periodic Oscillation Obstruction (`base3_digits_01_3ap_free`, `radixCount_flat_plateau`, `fixed_radix_no_smooth_scaling`, `cantors_stanley_no_smooth_power_law`):** Proves unconditionally for **every** base $B \ge 3$ and digit cap $2 \le m < B$ that restricted-digit counts exhibit exact flat plateaus on $[A_t, B^t]$ ($A_t = (m-1)(B^t-1)/(B-1) + 1$), obstructing every uniformly smoothly scaling approximant.
-5. **Sharp Refutation of Persistent Behrend Dimension-Rounding Oscillation (`behrend_integer_dim_rounding_vanishes`):** Proves in pure square-root-free `Nat` arithmetic that for **every** $\alpha \ge 1$ and $L \ge \alpha$ with $d = \lfloor\sqrt{L/\alpha}\rfloor$, $4\alpha L d^2 \le (L + \alpha d^2)^2$ and $(L + \alpha d^2 - \alpha)^2 < 4\alpha L d^2$, giving $0 \le (L/d + \alpha d) - 2\sqrt{\alpha L} < \alpha/d = O(\sqrt{\alpha/L}) \to 0$.
+1. **Goodhart Trivialization Theorem (`PalomarChallenge.target_naive_spec_trivially_inhabited`, `Erdos142Spec.naive_spec_trivially_inhabited`):** Proves unconditionally that any unrestricted existential specification `∃ f, IsAsymptoticNat r f` is trivially inhabited by `f := r` (the exact loophole exploited in `open-math-agents#14031`).
+2. **Game-Proof Hardy-Field Language (`PalomarChallenge.target_expLogExpr_strictly_below_exhaustive`, `expLogExpr_strictly_below_exhaustive`, `gameProofWitness_anti_goodhart`, `classical_erdos142_shapes_admissible`):** Defines the `ExpLogExpr` grammar with explicit bit-operation cost bounds provably strictly below the $2^N$ exhaustive subset-enumeration barrier, while admitting all six classical Erdős #142 asymptotic shapes with exact AST sizes `(5, 5, 10, 10, 10, 9)`.
+3. **Super-Constant Exponent Chasm (`PalomarChallenge.target_exponent_chasm_unbounded_ratio`, `exponent_chasm_unbounded_ratio`):** Proves that matching the leading exponent AND leading constant in $\log_2(N/f(N))$ up to vanishing relative error $O(1/\sqrt{k})$ still permits an unbounded multiplicative ratio $2^{\lfloor\sqrt{k}\rfloor} \to \infty$, refuting both `~` and `Θ` equivalence.
+4. **General Fixed-Radix Log-Periodic Oscillation Obstruction (`PalomarChallenge.target_fixed_radix_no_smooth_scaling`, `base3_digits_01_3ap_free`, `radixCount_flat_plateau`, `fixed_radix_no_smooth_scaling`, `cantors_stanley_no_smooth_power_law`):** Proves unconditionally for **every** base $B \ge 3$ and digit cap $2 \le m < B$ that restricted-digit counts exhibit exact flat plateaus on $[A_t, B^t]$ ($A_t = (m-1)(B^t-1)/(B-1) + 1$), obstructing every uniformly smoothly scaling approximant.
+5. **Sharp Refutation of Persistent Behrend Dimension-Rounding Oscillation (`PalomarChallenge.target_behrend_integer_dim_rounding_vanishes`, `behrend_integer_dim_rounding_vanishes`):** Proves in pure square-root-free `Nat` arithmetic that for **every** $\alpha \ge 1$ and $L \ge \alpha$ with $d = \lfloor\sqrt{L/\alpha}\rfloor$, $4\alpha L d^2 \le (L + \alpha d^2)^2$ and $(L + \alpha d^2 - \alpha)^2 < 4\alpha L d^2$, giving $0 \le (L/d + \alpha d) - 2\sqrt{\alpha L} < \alpha/d = O(\sqrt{\alpha/L}) \to 0$.
 
-## Exact `#print axioms` Audit (`VerifyAxioms.lean`)
+## Exact `#print axioms` Audit (`VerifyAxioms.lean`) vs. Comparator Allowlist
 
-All 23 exported theorems depend strictly on Lean's standard axioms `[propext, Classical.choice, Quot.sound]` or zero axioms (0 `sorryAx`, 0 `native_decide`, 0 custom axioms).
+- **Comparator allowlist (`comparator.json` `permitted_axioms`):** `["propext", "Classical.choice", "Quot.sound"]`.
+- **Exact `#print axioms` output of the five compared `PalomarSolution` declarations** (verified live via `lake env lean VerifyAxioms.lean` — zero `sorryAx`, zero `native_decide`/`ofReduceBool`, zero custom axioms):
+  - `PalomarChallenge.target_naive_spec_trivially_inhabited` — `[propext, Quot.sound]`
+  - `PalomarChallenge.target_expLogExpr_strictly_below_exhaustive` — `[propext, Classical.choice, Quot.sound]`
+  - `PalomarChallenge.target_exponent_chasm_unbounded_ratio` — `[propext, Classical.choice, Quot.sound]`
+  - `PalomarChallenge.target_fixed_radix_no_smooth_scaling` — `[propext, Classical.choice, Quot.sound]`
+  - `PalomarChallenge.target_behrend_integer_dim_rounding_vanishes` — `[propext, Classical.choice, Quot.sound]`
+- **Companion `Erdos142Spec.*` declarations (`18` additional audited declarations):** All 23 total declarations in `VerifyAxioms.lean` depend strictly on subsets of `[propext, Classical.choice, Quot.sound]` (4 use no axioms at all, 4 use `[propext, Quot.sound]`, and 15 use `[propext, Classical.choice, Quot.sound]`).
 
 ## Independent Verification Commands
 
 ```powershell
 lake build Erdos142Spec PalomarSolution VerifyAxioms
+lake env lean VerifyAxioms.lean
 python -B scripts\verify_oracle.py
 python -B scripts\tamper_test.py
 python -B scripts\verify_six_kernels.py
 ```
 
-## Six-Kernel Verification Receipts
+## Verification Receipts (Local Tool Modes & Separate Palomar Run)
 
-- `lean 4.35.0`: PASS (0 errors, 0 warnings across proof modules)
-- `leanchecker --fresh`: PASS
-- `leanchecker-paranoid --fresh`: PASS
-- `con-leche --verified`: PASS (`58,347` declarations)
-- `con-ron --verified`: PASS (`58,347` declarations)
-- `nanoda_bin`: PASS (`59,790` declarations, `0` typechecker errors)
+**Local checker suite (6 runs across 4 distinct typechecker implementations):**
+- *Lean 4.35.0 C++ kernel (3 runs sharing Lean's kernel implementation):*
+  - `lean 4.35.0` (`lake build`): PASS (0 errors, 0 warnings across proof modules)
+  - `leanchecker --fresh`: PASS
+  - `leanchecker-paranoid --fresh`: PASS
+- *Independent external typecheckers (3 distinct implementations):*
+  - `con-leche --verified`: PASS (`58,347` declarations)
+  - `con-ron --verified`: PASS (`58,347` declarations)
+  - `nanoda_bin`: PASS (`59,790` declarations, `0` typechecker errors)
+
+**Palomar sandboxed verification (separate Linux `bwrap` run via `PalomarRegistry/PalomarSubmission`):**
+- Replays `lake comparator` against zero-import `PalomarChallenge.lean` and records independent acceptance by Lean's kernel, `con-ron --verified`, and `nanoda_bin`.

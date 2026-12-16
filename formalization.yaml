@@ -19,11 +19,14 @@ project:
     incurs excess strictly less than alpha/d = O(sqrt(alpha/L)) -> 0. Does not claim a
     solution to Erdos Problem #142 itself.
   authors:
-    - "Alexander Stephen Donahue"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   responsible_maintainers:
-    - "Alexander Stephen Donahue"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   license: "Apache-2.0"
-  orcid: "0009-0006-8168-9648"
 
 classification:
   arxiv:
@@ -43,9 +46,10 @@ sources:
     type: "original-proof"
     relationship: "other"
     note: >-
-      Original formalization and preprint presenting the five theorems on specification
-      anti-Goodharting, the super-constant exponent chasm, general fixed-radix log-periodic
-      oscillation, and exact integer-dimension Behrend rounding.
+      Original formalization and unrefereed preprint (Concept DOI 10.5281/zenodo.25246134)
+      presenting the five theorems on specification anti-Goodharting, the super-constant
+      exponent chasm, general fixed-radix log-periodic oscillation, and exact
+      integer-dimension Behrend rounding.
   - title: "On sets of integers which contain no three terms in arithmetical progression"
     authors:
       - "Felix A. Behrend"
@@ -65,12 +69,14 @@ sources:
 status:
   scope: >-
     Complete zero-Mathlib Lean 4.35.0 formalization of five headline theorems stated in a
-    self-contained zero-import PalomarChallenge.lean (125 lines) and proved in
+    self-contained zero-import PalomarChallenge.lean (128 lines) and proved in
     PalomarSolution.lean with zero sorry, zero admit, zero native_decide, and zero custom
-    axioms (auditing strictly within [propext, Classical.choice, Quot.sound]). Companion
-    modules in Erdos142Spec/ also verify admissibility of all six classical Erdos #142
-    candidate shapes and non-vacuity checks (23 audited theorems in VerifyAxioms.lean).
-    Does not resolve Erdos Problem #142.
+    axioms. Comparator allowlist is [propext, Classical.choice, Quot.sound]; exact live
+    `#print axioms` (VerifyAxioms.lean, 23 audited declarations) confirms
+    target_naive_spec_trivially_inhabited uses [propext, Quot.sound] while the other four
+    compared declarations use [propext, Classical.choice, Quot.sound]. Companion modules in
+    Erdos142Spec/ also verify admissibility of all six classical Erdos #142 candidate shapes
+    and non-vacuity checks. Does not resolve Erdos Problem #142.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -116,7 +122,7 @@ automation:
     - method: "manual"
       prompting_notes: >-
         Alexander Stephen Donahue directed theorem formulation, zero-Mathlib specification
-        design, statement fidelity auditing, and multi-kernel verification criteria.
+        design, statement fidelity auditing, and multi-checker verification criteria.
     - method: "agent"
       models:
         - "Gemini"
@@ -128,18 +134,25 @@ automation:
         Assisted with Lean 4.35.0 proof engineering and independent oracle verification under
         human direction.
   notes: >-
-    Human-directed, AI-assisted zero-Mathlib formalization verified across six independent
-    Lean kernels and an independent Python oracle and tamper suite.
+    Human-directed, AI-assisted zero-Mathlib formalization verified locally across Lean 4.35.0
+    (and Lean-kernel modes leanchecker --fresh and leanchecker-paranoid --fresh) plus three
+    independent external typecheckers (con-leche, con-ron, nanoda_bin), an independent Python
+    oracle, and a negative tamper suite; verified separately in Palomar's sandboxed workflow
+    by Lean's kernel, con-ron, and nanoda_bin.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Alexander Stephen Donahue"
   notes: >-
-    Not externally peer-reviewed. All 5 compared Solution theorems and 23 total declarations
-    in VerifyAxioms.lean audit strictly within [propext, Classical.choice, Quot.sound], pass
-    all six independent Lean kernels, and pass Palomar's reusable submission preflight.
+    Not externally peer-reviewed. All 5 compared Solution theorems and 18 companion
+    declarations in VerifyAxioms.lean audit strictly within [propext, Classical.choice,
+    Quot.sound]. Local checks cover Lean 4.35.0 (plus leanchecker --fresh and
+    leanchecker-paranoid --fresh sharing Lean's kernel) and three independent external
+    typecheckers (con-leche, con-ron, nanoda_bin); Palomar's reusable submission preflight
+    separately verifies Lean's kernel, con-ron, and nanoda_bin.
 
 acknowledgements: >-
-  Archived on Zenodo (DOI 10.5281/zenodo.25246135) and Software Heritage
-  (swh:1:snp:95bfda891a75b1427847d00444613ce00b573dd6).
+  Software and unrefereed preprint bundle archived on Zenodo (Concept DOI
+  10.5281/zenodo.25246134; v1.0.1 Version DOI 10.5281/zenodo.25246135) and Software
+  Heritage (swh:1:snp:95bfda891a75b1427847d00444613ce00b573dd6).
