@@ -6,34 +6,11 @@ public import Erdos142Spec.FormalSpec
 SPDX-License-Identifier: Apache-2.0
 Copyright (c) 2026 Alexander Stephen Donahue
 
-`Erdos142Spec/OscillationDichotomy.lean` — Zero-Mathlib, pure-kernel Lean 4.35.0
-formalization of two deep structural obstructions in Erdős Problem #142:
-
-  1. **The Super-Constant Exponent Chasm (`exponent_chasm_unbounded_ratio`):**
-     Even when two functions `f, g : Nat → Nat` have *identical* leading exponent
-     `α > 0` and *identical* leading constant `C` in `log₂(N / f(N))` (with relative
-     exponent discrepancy `O(1 / (log₂ N)^(α/2)) → 0`), their multiplicative ratio
-     `f(N) / g(N)` can still diverge to `+∞` — proving why even nailing both the
-     exact exponent `α` and constant `C` fails Erdős #142 (`~`) AND Erdős–Graham (`Θ`)!
-
-  2. **The Log-Periodic Oscillation Dichotomy (`fixed_radix_oscillation_obstruction`
-     vs. `behrend_integer_dim_rounding_vanishes`):**
-     - **(A) Fixed-Radix Obstruction:** For EVERY base `B ≥ 3` and digit-alphabet size
-       `m` with `2 ≤ m < B` (including the classical base-3 Cantor–Stanley 3-AP-free set
-       `B = 3, m = 2`), the counting function `S_{B,m}(N)` is *exact constant* (`= m^(t+1)`)
-       across the entire interval `[A_t, B_t]` with `A_t = ((m - 1) * (B^(t+1) - 1)) / (B - 1) + 1`
-       and `B_t = B^(t+1)`, whose ratio `B_t / A_t → (B - 1) / (m - 1) > 1`!
-       Hence NO regularly varying function of positive index (in particular NO smooth
-       power law `c * N^θ` with `θ > 0`) can satisfy `S_{B,m}(N) ~ c * N^θ`!
-     - **(B) Continuous-Radius Behrend Smoothing Correction:** Conversely, in the
-       variable-dimension Behrend objective `g(L, d) = L / d + α * d`, restricting `d`
-       to positive integers `d ∈ ℕ₊` incurs an excess of AT MOST `α / d` over the
-       continuous minimum `2 √(α L)` (formally in exact `Nat`:
-       `d * (L + α * d^2) ≤ 2 * d^2 * √(α L) + α * d`? Even sharper without square roots:
-       for `d = isqrt(L / α)`, `(L + α * d^2)^2 - 4 * α * L * d^2 = (L - α * d^2)^2`,
-       so the exact excess `g(L, d) - 2 √(α L) = (√L - d √α)^2 / d ≤ α / d → 0`!).
-       This refutes naive claims that integer dimension rounding in `L/d + α d` alone
-       creates `Ω(1)` log-periodic oscillation!
+An exponent perturbation may have a vanishing relative size yet yield
+an unbounded multiplicative ratio. A separate theorem rules out
+asymptotic equivalence for a digit count under explicit endpoint growth.
+The dimension-rounding inequalities imply vanishing excess at fixed α.
+These results do not determine the behaviour of the extremal sequence.
 -/
 
 set_option autoImplicit false

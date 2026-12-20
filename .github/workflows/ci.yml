@@ -6,11 +6,14 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install elan and Lean 4.35.0
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
@@ -18,7 +21,8 @@ jobs:
       - name: Build Erdos142Spec, PalomarSolution, VerifyAxioms & Audit Axioms
         run: |
           lake build Erdos142Spec PalomarSolution VerifyAxioms
-          OUT=$(lake env lean VerifyAxioms.lean)
-          echo "$OUT"
-          echo "$OUT" | grep -q "depends on axioms:\|does not depend on any axioms"
-          ! echo "$OUT" | grep -qE "sorryAx|ofReduceBool|trustCompiler"
+          python3 -B scripts/check_axioms.py
+          python3 -B scripts/verify_oracle.py
+          python3 -B scripts/tamper_test.py
+      - name: Verify the paper and source package
+        run: sha256sum --strict --check CHECKSUMS.sha256

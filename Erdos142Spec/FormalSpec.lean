@@ -5,26 +5,10 @@ SPDX-License-Identifier: Apache-2.0
 Copyright (c) 2026 Alexander Stephen Donahue
 
 `Erdos142Spec/FormalSpec.lean` — Zero-Mathlib, pure-kernel Lean 4.35.0
-formalization of:
-  1. **Triviality of the Naive Unrestricted Erdős #142 Specification**
-     (`naive_spec_trivially_inhabited`): proving formally why any unrestricted
-     specification `∃ f : Nat → Nat → Q, IsAsymptotic (r k) (f k)` (as in
-     `formal-conjectures/ErdosProblems/142.lean` / `open-math-agents#14031`)
-     is vacuously inhabited by the self-referential / exhaustive-subset
-     witness `f k N := r k N`.
-  2. **Game-Proof Elementary Exp-Log Grammar (`ExpLogExpr`) & Polylog Evaluation
-     Cost Model (`evalCostBound`)**: explicit Hardy-field / exp-log AST over
-     rationals, variable `N`, `+`, `-`, `*`, `/`, `exp`, `log`, and rational powers,
-     equipped with explicit bit-operation cost bounds `C * (bitLen N + 2)^d`.
-  3. **Anti-Goodharting Complexity Separation (`anti_goodhart_polylog_lt_exp`)**:
-     for EVERY `ExpLogExpr` (and every polylog-time oracle with cost
-     `≤ C * (bitLen N + 2)^d`), there exists an explicit threshold `N0` such that
-     for ALL `N ≥ N0`, its evaluation cost is STRICTLY LESS than `2^N`,
-     excluding exhaustive `2^N`-subset soft-max cheats (`#14031`).
-  4. **Classical Admissibility (`classical_erdos142_shapes_admissible`)**:
-     explicitly encodes and verifies all 6 canonical Erdős #142 asymptotic
-     candidate shapes (Roth, Heath-Brown/Szemerédi/Green–Tao, Behrend, Rankin,
-     Kelley–Meka/Bloom–Sisask/sub-quarter, Leng–Sah–Sawhney) inside `ExpLogExpr`.
+formalization of an unrestricted existential specification, expression syntax,
+a stipulated polynomial in input bit length and six concrete syntax trees.
+No evaluator connects expressions with realizations. The theorem
+`self_realization` exhibits the consequence for every target sequence.
 -/
 
 set_option autoImplicit false
@@ -33,7 +17,7 @@ set_option autoImplicit false
 
 namespace Erdos142Spec
 
-/-! ## Exact Positive Rationals & Asymptotic Equivalence (Zero Mathlib) -/
+/-! ## Rational Data & Asymptotic Equivalence (Zero Mathlib) -/
 
 /-- Exact rational numbers `num / den` with `den > 0`. -/
 structure Q where
@@ -305,7 +289,7 @@ theorem polylog_lt_two_pow (C d : Nat) :
   have hpow_fin : 2 ^ (bitLen C + (k + 3) * d) ≤ 2 ^ N := Nat.pow_le_pow_right (by decide) hfin
   omega
 
-/-! ## Elementary Hardy-Field / Exp-Log Syntax (`ExpLogExpr`) -/
+/-! ## Exp-Log Syntax (`ExpLogExpr`) -/
 
 /-- Explicit elementary exp-log / Hardy-field expression AST for asymptotic formulas
     in Erdős Problem #142. No unbounded search, no subset enumeration, no oracle calls. -/
@@ -333,34 +317,37 @@ def ExpLogExpr.astSize : ExpLogExpr → Nat
   | .log a => 1 + a.astSize
   | .rpow a _ => 1 + a.astSize
 
-/-- Polylog bit-operation cost bound for evaluating an `ExpLogExpr` to relative precision `2^(-p)`
-    on input `N`: each node incurs at most `(bitLen N + 2)^3` bit-operations (schoolbook/FFT
-    multi-precision arithmetic & AGM exp/log at precision `O(log N)`). -/
+/-- Symbolic weight assigned to a tree and an input. No execution semantics are assumed. -/
 def ExpLogExpr.evalCostBound (e : ExpLogExpr) (N : Nat) : Nat :=
   e.astSize * (bitLen N + 2) ^ 3
 
-/-- **Theorem 2 (Anti-Goodharting Separation for `ExpLogExpr`):**
-    EVERY closed-form `ExpLogExpr` formula has evaluation cost strictly less than
-    the `2^N` exhaustive-subset enumeration barrier (`open-math-agents#14031`)
-    for all sufficiently large `N`. -/
+/-- Every fixed tree has assigned weight eventually below two to the input power. -/
 theorem expLogExpr_strictly_below_exhaustive (e : ExpLogExpr) :
     ∃ N0 : Nat, ∀ N : Nat, N0 ≤ N → e.evalCostBound N < 2 ^ N :=
   polylog_lt_two_pow e.astSize 3
 
-/-- Game-proof specification wrapper for Erdős Problem #142:
-    requires an explicit `ExpLogExpr` formula whose numerical realization `f`
-    is asymptotic to `r_k(N)`, paired with an explicit polylog cost bound
-    strictly below exhaustive search. -/
+/-- Historical witness type. Its fields do not require the expression to compute the realization. -/
 structure GameProofWitness (r : Nat → Nat) where
   expr : ExpLogExpr
   realization : Nat → Nat
   h_asymp : IsAsymptoticNat r realization
   h_cost_spec : ∀ N : Nat, expr.evalCostBound N = expr.astSize * (bitLen N + 2) ^ 3
 
-/-- Every `GameProofWitness` strictly beats the `2^N` exhaustive-subset barrier! -/
+/-- A consequence of the expression bound, independent of the realization. -/
 theorem gameProofWitness_anti_goodhart {r : Nat → Nat} (w : GameProofWitness r) :
     ∃ N0 : Nat, ∀ N : Nat, N0 ≤ N → w.expr.evalCostBound N < 2 ^ N :=
   expLogExpr_strictly_below_exhaustive w.expr
+
+/-- Any expression can accompany a sequence as its own realization. -/
+theorem self_realization (r : Nat → Nat) (e : ExpLogExpr) :
+    ∃ w : GameProofWitness r, w.expr = e ∧ w.realization = r := by
+  have h : IsAsymptoticNat r r := by
+    intro q hq
+    refine ⟨0, fun n _ => ?_⟩
+    constructor
+    · exact Nat.mul_le_mul_right (r n) (by omega)
+    · exact Nat.mul_le_mul_right (r n) (by omega)
+  exact ⟨⟨e, r, h, fun _ => rfl⟩, rfl, rfl⟩
 
 /-! ## Admissibility of All 6 Canonical Erdős #142 Asymptotic Shapes -/
 

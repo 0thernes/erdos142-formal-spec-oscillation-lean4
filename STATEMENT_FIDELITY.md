@@ -2,7 +2,7 @@
 
 ## Scope correction
 
-For an arbitrary target sequence `r` and an arbitrary expression `e`, take the realization to be `r` itself. Reflexivity supplies the asymptotic hypothesis and the stipulated cost equality holds by definition. The final example in [VerifyAxioms.lean](VerifyAxioms.lean) checks this construction for all `r` and `e`.
+For an arbitrary target sequence `r` and an arbitrary expression `e`, take the realization to be `r` itself. Reflexivity supplies the asymptotic hypothesis and the stipulated cost equality holds by definition. [The Lean theorem `self_realization`](Erdos142Spec/FormalSpec.lean) checks this construction for all `r` and `e`.
 
 The cost theorem concerns the number `e.astSize * (bitLen N + 2)^3`. No field relates evaluation of `e` to the realization. An algorithmic complexity claim would require semantics, a precision model, and a proved cost estimate for an evaluator connected to that realization. Treat the stronger wording in the archived paper as superseded.
 

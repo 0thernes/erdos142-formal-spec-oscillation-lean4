@@ -1,7 +1,7 @@
 {
-  "title": "Game-Proof Hardy-Field Specification, Fixed-Radix Oscillation Dichotomy & Behrend Rounding for Erdos Problem #142 in Lean 4.35.0",
+  "title": "Expression costs and fixed-radix oscillation for Erdos Problem #142 in Lean 4",
   "upload_type": "software",
-  "description": "Machine-checked research artifact for Erdos Problem #142 sub-frontier: Game-Proof Hardy-Field Specification, Fixed-Radix Oscillation Dichotomy & Behrend Rounding for Erdos Problem #142 in Lean 4.35.0. Erdos Problem #142 itself remains open. See README.md, CLAIMS.md, LIMITATIONS.md, and CHECKSUMS.sha256 for complete verification boundaries.",
+  "description": "Lean proofs of symbolic cost bounds, an unrestricted self-realization construction, exponential comparisons, digit-count plateaus and integer dimension rounding. The cost function is assigned by definition. Erdos Problem 142 remains open.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -11,12 +11,11 @@
   ],
   "license": "Apache-2.0",
   "access_right": "open",
-  "version": "1.0.2",
   "keywords": [
     "Erdos Problem 142",
     "formal specification",
-    "Hardy field",
-    "oscillation dichotomy",
+    "expression syntax",
+    "digit counts",
     "Behrend",
     "Lean 4"
   ],

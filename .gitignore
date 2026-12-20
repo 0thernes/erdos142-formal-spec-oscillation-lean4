@@ -8,6 +8,10 @@ paper/*.out
 paper/*.blg
 paper/*.fls
 paper/*.fdb_latexmk
+paper/build/*.aux
+paper/build/*.blg
+paper/build/*.log
+paper/build/*.out
 __pycache__/
 *.pyc
 *.exe

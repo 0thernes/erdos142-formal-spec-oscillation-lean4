@@ -4,20 +4,9 @@
 version: "v0.4"
 
 project:
-  name: "Game-Proof Hardy-Field Specification, Super-Constant Exponent Chasm, Fixed-Radix Log-Periodic Obstruction, and Exact Behrend Integer-Dimension Rounding for Erdos Problem #142"
+  name: "Expression costs and fixed-radix oscillation for Erdos Problem #142 in Lean 4"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization of five structural metatheorems and exact
-    oscillation laws surrounding the formal specification of Erdos Problem #142:
-    (1) Goodharting triviality of naive unrestricted existential asymptotic specifications;
-    (2) anti-Goodharting polylog-vs-exponential separation proving every elementary
-    Hardy-field / exp-log AST (ExpLogExpr) has evaluation cost strictly below 2^N;
-    (3) the super-constant exponent chasm showing vanishing relative exponent error still
-    allows unbounded multiplicative divergence (refuting both ~ and Theta equivalence);
-    (4) a universal fixed-radix log-periodic plateau obstruction for every base B >= 3 and
-    2 <= m < B ruling out smooth power-law asymptotics; and (5) an exact square-root-free
-    Behrend integer-dimension rounding sandwich showing integer rounding of d = isqrt(L/alpha)
-    incurs excess strictly less than alpha/d = O(sqrt(alpha/L)) -> 0. Does not claim a
-    solution to Erdos Problem #142 itself.
+    Lean proofs of symbolic cost bounds, an unrestricted self-realization construction, exponential comparisons, digit-count plateaus and integer dimension rounding. The cost function is assigned by definition. Erdos Problem 142 remains open.
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
@@ -44,10 +33,8 @@ sources:
     type: "original-proof"
     relationship: "other"
     note: >-
-      Original formalization and unrefereed preprint (Concept DOI 10.5281/zenodo.25246134)
-      presenting the five theorems on specification anti-Goodharting, the super-constant
-      exponent chasm, general fixed-radix log-periodic oscillation, and exact
-      integer-dimension Behrend rounding.
+      The 20 December revision corrects the earlier preprint. In particular the assigned
+      cost does not imply an evaluation bound or prevent self-reference.
   - title: "On sets of integers which contain no three terms in arithmetical progression"
     authors:
       - "Felix A. Behrend"
@@ -67,12 +54,12 @@ sources:
 status:
   scope: >-
     Complete zero-Mathlib Lean 4.35.0 formalization of five headline theorems stated in a
-    self-contained zero-import PalomarChallenge.lean (128 lines) and proved in
+    self-contained zero-import PalomarChallenge.lean and proved in
     PalomarSolution.lean with zero sorry, zero admit, zero native_decide, and zero custom
     axioms. Comparator allowlist is [propext, Classical.choice, Quot.sound]; exact live
-    `#print axioms` (VerifyAxioms.lean, 23 audited declarations) confirms
+    `#print axioms` (VerifyAxioms.lean, 24 audited declarations) confirms
     target_naive_spec_trivially_inhabited uses [propext, Quot.sound] while the other four
-    compared declarations use [propext, Classical.choice, Quot.sound]. Companion modules in
+    compared declarations use [propext, Classical.choice, Quot.sound]. The additional theorem Erdos142Spec.self_realization exhibits the specification gap. Companion modules in
     Erdos142Spec/ also verify admissibility of all six classical Erdos #142 candidate shapes
     and non-vacuity checks. Does not resolve Erdos Problem #142.
   sorry_count: 0
@@ -132,10 +119,10 @@ automation:
         Assisted with Lean 4.35.0 proof engineering and independent oracle verification under
         human direction.
   notes: >-
-    Human-directed, AI-assisted zero-Mathlib formalization verified locally across Lean 4.35.0
+    Human-directed, AI-assisted zero-Mathlib formalization with historical checks on Lean 4.35.0
     (and Lean-kernel modes leanchecker --fresh and leanchecker-paranoid --fresh) plus three
     independent external typecheckers (con-leche, con-ron, nanoda_bin), an independent Python
-    oracle, and a negative tamper suite; verified separately in Palomar's sandboxed workflow
+    oracle, and a negative tamper suite; the earlier comparator targets were evaluated separately in Palomar's sandboxed workflow
     by Lean's kernel, con-ron, and nanoda_bin.
 
 review:
@@ -143,14 +130,11 @@ review:
   reviewers:
     - "Alexander Stephen Donahue"
   notes: >-
-    Not externally peer-reviewed. All 5 compared Solution theorems and 18 companion
-    declarations in VerifyAxioms.lean audit strictly within [propext, Classical.choice,
-    Quot.sound]. Local checks cover Lean 4.35.0 (plus leanchecker --fresh and
-    leanchecker-paranoid --fresh sharing Lean's kernel) and three independent external
-    typecheckers (con-leche, con-ron, nanoda_bin); Palomar's reusable submission preflight
-    separately verifies Lean's kernel, con-ron, and nanoda_bin.
+    Self-assessed. VerifyAxioms.lean covers the five solution declarations and nineteen
+    companion declarations. The comparator covers only the five solution declarations.
+    Earlier checker runs do not certify the revised paper.
 
 acknowledgements: >-
-  Software and unrefereed preprint bundle archived on Zenodo (Concept DOI
+  Earlier software and unrefereed preprint bundle archived on Zenodo (Concept DOI
   10.5281/zenodo.25246134; v1.0.1 Version DOI 10.5281/zenodo.25246135) and Software
   Heritage (swh:1:snp:95bfda891a75b1427847d00444613ce00b573dd6).

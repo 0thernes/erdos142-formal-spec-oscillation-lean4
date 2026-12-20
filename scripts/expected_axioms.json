@@ -1,0 +1,100 @@
+{
+  "Erdos142Spec.naive_spec_trivially_inhabited": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.polylog_lt_two_pow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.expLogExpr_strictly_below_exhaustive": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.gameProofWitness_anti_goodhart": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.classical_erdos142_shapes_admissible": [],
+  "Erdos142Spec.exponent_chasm_unbounded_ratio": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.base3_digits_01_3ap_free": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.radix_max_bound": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.radixCount_flat_plateau": [
+    "propext",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.fixed_radix_no_smooth_scaling": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.cantors_stanley_no_smooth_power_law": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.behrend_integer_dim_rounding_vanishes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.nonvacuity_bitLen_values": [],
+  "Erdos142Spec.nonvacuity_cantor_stanley_plateaus": [],
+  "Erdos142Spec.nonvacuity_base5_plateau": [],
+  "Erdos142Spec.nonvacuity_chasm_ratio": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.nonvacuity_behrend_sandwich": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.nonvacuity_gameProofWitness_cost": [
+    "propext",
+    "Quot.sound"
+  ],
+  "PalomarChallenge.target_naive_spec_trivially_inhabited": [
+    "propext",
+    "Quot.sound"
+  ],
+  "PalomarChallenge.target_expLogExpr_strictly_below_exhaustive": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "PalomarChallenge.target_exponent_chasm_unbounded_ratio": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "PalomarChallenge.target_fixed_radix_no_smooth_scaling": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "PalomarChallenge.target_behrend_integer_dim_rounding_vanishes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Erdos142Spec.self_realization": [
+    "propext",
+    "Quot.sound"
+  ]
+}
