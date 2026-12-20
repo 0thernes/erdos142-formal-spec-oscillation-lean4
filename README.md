@@ -52,7 +52,7 @@ tectonic --keep-intermediates --outdir paper/build paper/main.tex
 sha256sum --strict --check CHECKSUMS.sha256
 ```
 
-An optional `python -B scripts/verify_six_kernels.py` run needs the external binaries on the Lake environment path. The three external checkers read only the PalomarSolution export. A missing checker, empty export, unrecognized final report or nonzero exit fails the run. The formalized self-realization theorem belongs to the companion library and has its own Lean audit.
+An optional `python -B scripts/verify_six_kernels.py` run needs the external binaries on the Lake environment path. The three external checkers read the dependency closure of the 24 declarations in [the audit list](scripts/expected_axioms.json), including the five comparator targets and the self-realization theorem. A whole-environment export also includes unused declarations such as Lean's `sorryAx`. The named export keeps the strict three-axiom policy and follows all dependencies of each selected proof. A missing checker, empty export, unrecognized final report or nonzero exit fails the run.
 
 ## Historical verification receipts
 
