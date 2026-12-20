@@ -24,5 +24,6 @@ jobs:
           python3 -B scripts/check_axioms.py
           python3 -B scripts/verify_oracle.py
           python3 -B scripts/tamper_test.py
+          python3 -B scripts/test_checker_reports.py
       - name: Verify the paper and source package
         run: sha256sum --strict --check CHECKSUMS.sha256

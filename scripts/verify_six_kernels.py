@@ -10,8 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def require_report(tool: str, output: str) -> None:
-    pattern = (r"Checked [1-9][\d,]* declarations with (?:no|0) typechecker errors\.?"
-               if tool == "nanoda_bin" else r"accepted [1-9][\d,]* declarations \(--verified\)\.?")
+    count = r"(?:[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)"
+    pattern = (rf"Checked {count} declarations with (?:no|0) typechecker errors\.?"
+               if tool == "nanoda_bin" else rf"accepted {count} declarations \(--verified\)\.?")
+    # Some builds prepend the binary's own name to the verdict.
+    pattern = rf"(?:{re.escape(tool)}:\s*)?{pattern}"
     lines = [line.strip() for line in output.splitlines() if line.strip()]
     if not lines or not re.fullmatch(pattern, lines[-1], re.IGNORECASE):
         raise ValueError(f"No recognized success report from {tool}")
