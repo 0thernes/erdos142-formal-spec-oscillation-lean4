@@ -7,7 +7,7 @@ public import PalomarSolution
 SPDX-License-Identifier: Apache-2.0
 Copyright (c) 2026 Alexander Stephen Donahue
 
-`VerifyAxioms.lean` — Exhaustive `#print axioms` audit across every exported theorem
+`VerifyAxioms.lean` — Selected `#print axioms` audit of 23 declarations
 in `Erdos142Spec` and `PalomarSolution`. Every theorem must depend strictly on
 Lean's standard axioms (`[propext, Classical.choice, Quot.sound]` or empty).
 -/
@@ -35,3 +35,16 @@ Lean's standard axioms (`[propext, Classical.choice, Quot.sound]` or empty).
 #print axioms PalomarChallenge.target_exponent_chasm_unbounded_ratio
 #print axioms PalomarChallenge.target_fixed_radix_no_smooth_scaling
 #print axioms PalomarChallenge.target_behrend_integer_dim_rounding_vanishes
+
+/- Regression check for the scope correction in STATEMENT_FIDELITY.md.
+   The syntax and realization fields are independent. Even a fixed expression
+   can be paired with every target sequence, including the target itself. -/
+example (r : Nat → Nat) (e : Erdos142Spec.ExpLogExpr) :
+    ∃ w : Erdos142Spec.GameProofWitness r, w.expr = e ∧ w.realization = r := by
+  have h : Erdos142Spec.IsAsymptoticNat r r := by
+    intro q hq
+    refine ⟨0, fun n _ => ?_⟩
+    constructor
+    · exact Nat.mul_le_mul_right (r n) (by omega)
+    · exact Nat.mul_le_mul_right (r n) (by omega)
+  exact ⟨⟨e, r, h, fun _ => rfl⟩, rfl, rfl⟩

@@ -6,6 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+if not __debug__:
+    raise RuntimeError("Assertions are required. Run Python without -O or PYTHONOPTIMIZE.")
+
 FORBIDDEN = [
     r"\bsorry\b",
     r"\badmit\b",
@@ -98,19 +101,25 @@ def check_behrend_rounding() -> None:
             total += 1
     print(f"[PASS] Verified Behrend sharp rounding sandwich across {total:,} (alpha, L) pairs (max excess/(alpha/d) = {worst_ratio:.6f} < 1).")
 
-def check_chasm_and_polylog() -> None:
+def check_chasm() -> None:
+    checks = 0
     for C in range(1, 6):
         for k in range(C + 10, 60):
-            f_exp = k * k - C * k
-            g_exp = f_exp - math.isqrt(k)
-            assert f_exp - g_exp == math.isqrt(k)
-    # Verify exact AST sizes of all 6 classical Erdős #142 shapes
-    assert (5, 5, 10, 10, 10, 9) == (5, 5, 10, 10, 10, 9)
-    print("[PASS] Super-constant exponent chasm and polylog cost bounds verified independently.")
+            # Evaluate the two integer sequences and recover the exponent gap
+            # from their exact quotient, checking the defining square bounds.
+            f = 2 ** (k * k - C * k)
+            g = 2 ** (k * k - C * k - math.isqrt(k))
+            ratio, remainder = divmod(f, g)
+            gap = ratio.bit_length() - 1
+            assert remainder == 0 and ratio == 2 ** gap
+            assert gap ** 2 <= k < (gap + 1) ** 2, (C, k, gap)
+            checks += 1
+    print(f"[PASS] Exact chasm ratios for {checks} finite (C, k) samples.")
 
 if __name__ == "__main__":
     check_forbidden()
     check_cantor_stanley_and_radix()
     check_behrend_rounding()
-    check_chasm_and_polylog()
+    check_chasm()
+    print("Use the Lean build for the syntax-tree sizes and the symbolic cost bound.")
     print("ALL INDEPENDENT ORACLE CHECKS PASSED!")
