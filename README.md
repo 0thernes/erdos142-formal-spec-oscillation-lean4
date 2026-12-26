@@ -12,7 +12,7 @@ The 20 December revision corrects the earlier manuscript. The legacy distributio
 - **License:** Apache-2.0 (`Copyright (c) 2026 Alexander Stephen Donahue`)
 - **Toolchain:** Lean `4.35.0` (zero Mathlib, zero external dependencies, Palomar-ready `module` layout)
 - **Archival Provenance:**
-  - Zenodo software + unrefereed preprint archive: Concept DOI [`10.5281/zenodo.25246134`](https://doi.org/10.5281/zenodo.25246134) (v1.0.1 Version DOI [`10.5281/zenodo.25246135`](https://doi.org/10.5281/zenodo.25246135), archiving the GitHub release bundle containing Lean source code, scripts, and unrefereed PDF/LaTeX preprint).
+  - Zenodo concept DOI [10.5281/zenodo.25246134](https://doi.org/10.5281/zenodo.25246134). The [first deposit](https://doi.org/10.5281/zenodo.25246135) reports version 1.0.0 in the registry and v1.0.1 in its ZIP name. Both tags point to the same commit. The [v1.0.2 deposit](https://doi.org/10.5281/zenodo.25266566) also predates this corrected edition. Cite the Git commit for the current proof and paper.
   - Software Heritage snapshot: `swh:1:snp:95bfda891a75b1427847d00444613ce00b573dd6`
   - OpenAIRE Research Graph: `od______2659::34f420080ed9965510f61a24c0abe5e7`
 - **Epistemic Status:** Unrefereed preprint and machine-checked Lean 4 formalization (no peer-reviewed journal DOI). **Erdős Problem #142 remains open.**
